@@ -57,6 +57,7 @@ if (helloButton && helloMessage) {
 
 
 document.addEventListener("DOMContentLoaded", () => {
+    const navbar = document.querySelector(".navbar");
     const navLinks = document.querySelectorAll(".navbar nav a[href^='#']");
     const sections = Array.from(navLinks)
         .map((link) => {
@@ -72,6 +73,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 link.getAttribute("href") === `#${sectionId}`
             );
         });
+    }
+
+    function updateHeaderState() {
+        navbar.classList.toggle("is-scrolled", window.scrollY > 24);
     }
 
     function updateActiveLink() {
@@ -99,19 +104,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // I-highlight agad ang section na pinindot.
     navLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-            setActiveLink(link.getAttribute("href").slice(1));
+        link.addEventListener("click", (event) => {
+            const target = document.getElementById(
+                link.getAttribute("href").slice(1)
+            );
+
+            if (!target) {
+                return;
+            }
+
+            event.preventDefault();
+            setActiveLink(target.id);
+            window.history.pushState(null, "", link.hash);
+
+            const top = Math.max(
+                0,
+                target.getBoundingClientRect().top +
+                    window.scrollY -
+                    navbar.getBoundingClientRect().height
+            );
+
+            window.scrollTo({ top, behavior: "smooth" });
         });
     });
 
     // I-update rin ang highlight kapag mano-manong nag-scroll.
-    window.addEventListener("scroll", updateActiveLink, {
-        passive: true
-    });
+    window.addEventListener("scroll", () => {
+        updateHeaderState();
+        updateActiveLink();
+    }, { passive: true });
 
-    window.addEventListener("load", updateActiveLink);
+    window.addEventListener("load", () => {
+        updateHeaderState();
+        updateActiveLink();
+    });
     window.addEventListener("hashchange", updateActiveLink);
 
+    updateHeaderState();
     updateActiveLink();
 });
-
