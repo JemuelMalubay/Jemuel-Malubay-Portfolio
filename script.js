@@ -50,6 +50,26 @@ if (helloButton && helloMessage) {
     });
 }
 
+// Contact form submission handler
+const contactForm = document.getElementById("contactForm");
+const contactFormMessage = document.getElementById("contactFormMessage");
+
+if (contactForm && contactFormMessage) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        contactFormMessage.textContent =
+            "Thank you for your message! I'll get back to you soon.";
+        contactFormMessage.classList.add("show");
+
+        contactForm.reset();
+
+        setTimeout(() => {
+            contactFormMessage.classList.remove("show");
+        }, 5000);
+    });
+}
+
 
 
 
