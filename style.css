@@ -3507,11 +3507,8 @@ html[data-theme="light"] #experience .experience-badge svg {
 }
 
 #projects .project-card {
-    display: flex;
     min-width: 0;
-    min-height: 310px;
-    flex-direction: column;
-    padding: clamp(24px, 3vw, 34px);
+    min-height: 420px;
     overflow: hidden;
     border: 1px solid var(--border);
     border-top: 3px solid var(--purple);
@@ -3520,6 +3517,8 @@ html[data-theme="light"] #experience .experience-badge svg {
     text-align: left;
     transition: transform 0.25s ease, border-color 0.25s ease,
                 box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
 }
 
 #projects .project-card:hover {
@@ -3528,73 +3527,77 @@ html[data-theme="light"] #experience .experience-badge svg {
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
 }
 
-#projects .project-card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
-
-#projects .project-card-icon {
-    display: grid;
-    width: 54px;
-    height: 54px;
-    place-items: center;
-    border: 1px solid var(--border);
-    border-radius: 14px;
+/* Project preview image at top */
+#projects .project-preview {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
     background: var(--bg);
-    font-size: 1.7rem;
 }
 
-#projects .project-number {
-    color: var(--muted);
-    font-family: "Poppins", sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+#projects .project-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+#projects .project-card:hover .project-preview img {
+    transform: scale(1.05);
+}
+
+/* Project content body */
+#projects .project-card-body {
+    padding: 20px 20px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 #projects .project-card .project-category {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     color: var(--purple);
     font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 #projects .project-card h3 {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     color: var(--text);
     font-family: "Poppins", sans-serif;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     line-height: 1.4;
-    text-align: left;
 }
 
 #projects .project-card .project-description {
-    flex: 1;
-    margin: 0;
+    margin: 0 0 18px;
     color: var(--muted);
     font-size: 0.96rem;
     line-height: 1.75;
-    text-align: left;
+    flex: 1;
 }
 
+/* Oblong tags */
 #projects .project-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 22px;
+    margin-top: auto;
 }
 
 #projects .project-tags span {
-    padding: 5px 11px;
+    padding: 6px 14px;
     border: 1px solid var(--border);
     border-radius: 999px;
     background: var(--bg);
     color: var(--text);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 @media (max-width: 700px) {
