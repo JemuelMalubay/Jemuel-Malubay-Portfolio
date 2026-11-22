@@ -3509,6 +3509,7 @@ html[data-theme="light"] #experience .experience-badge svg {
 #projects .project-card {
     min-width: 0;
     min-height: 420px;
+    padding: 0;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -3534,30 +3535,42 @@ html[data-theme="light"] #projects .project-card:hover h3 {
     color: #f0a000;
 }
 
-/* Project preview image at top */
-#projects .project-preview {
+/* Project preview banner at top */
+#projects .project-banner {
     width: 100%;
-    height: 200px;
+    height: 210px;
+    padding: 16px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
 }
 
-#projects .project-preview img {
+#projects .project-card:nth-child(odd) .project-banner {
+    background: linear-gradient(135deg, #6b1d3a, #9e2a53);
+}
+
+#projects .project-card:nth-child(even) .project-banner {
+    background: linear-gradient(135deg, #0f4c81, #1b7a9e);
+}
+
+#projects .project-banner img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    display: block;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     transition: transform 0.35s ease;
 }
 
-#projects .project-card:hover .project-preview img {
+#projects .project-card:hover .project-banner img {
     transform: scale(1.05);
 }
 
 /* Project content body */
 #projects .project-card-body {
-    padding: 20px 20px 24px;
+    padding: 24px;
     flex: 1;
     display: flex;
     flex-direction: column;
