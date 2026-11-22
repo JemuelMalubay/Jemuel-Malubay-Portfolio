@@ -3511,10 +3511,9 @@ html[data-theme="light"] #experience .experience-badge svg {
     min-height: 420px;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-top: 3px solid var(--purple);
     border-radius: 16px;
     background: var(--panel);
-    text-align: left;
+    text-align: center;
     transition: transform 0.25s ease, border-color 0.25s ease,
                 box-shadow 0.25s ease;
     display: flex;
@@ -3525,6 +3524,14 @@ html[data-theme="light"] #experience .experience-badge svg {
     transform: translateY(-5px);
     border-color: var(--purple);
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+}
+
+#projects .project-card:hover h3 {
+    color: #ffd166;
+}
+
+html[data-theme="light"] #projects .project-card:hover h3 {
+    color: #f0a000;
 }
 
 /* Project preview image at top */
@@ -3554,15 +3561,29 @@ html[data-theme="light"] #experience .experience-badge svg {
     flex: 1;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 #projects .project-card .project-category {
     margin: 0 0 10px;
-    color: var(--purple);
+    color: #ffd166;
     font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    text-align: center;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: rgba(255, 209, 102, 0.15);
+    border: 1px solid rgba(255, 209, 102, 0.3);
+}
+
+html[data-theme="light"] #projects .project-card .project-category {
+    color: #f0a000;
+    background: rgba(240, 160, 0, 0.15);
+    border: 1px solid rgba(240, 160, 0, 0.3);
 }
 
 #projects .project-card h3 {
@@ -3571,6 +3592,7 @@ html[data-theme="light"] #experience .experience-badge svg {
     font-family: "Poppins", sans-serif;
     font-size: 1.25rem;
     line-height: 1.4;
+    text-align: center;
 }
 
 #projects .project-card .project-description {
@@ -3579,6 +3601,7 @@ html[data-theme="light"] #experience .experience-badge svg {
     font-size: 0.96rem;
     line-height: 1.75;
     flex: 1;
+    text-align: center;
 }
 
 /* Oblong tags */
@@ -3587,6 +3610,7 @@ html[data-theme="light"] #experience .experience-badge svg {
     flex-wrap: wrap;
     gap: 8px;
     margin-top: auto;
+    justify-content: center;
 }
 
 #projects .project-tags span {
