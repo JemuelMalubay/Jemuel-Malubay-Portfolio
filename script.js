@@ -58,15 +58,39 @@ if (contactForm && contactFormMessage) {
     contactForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        contactFormMessage.textContent =
-            "Thank you for your message! I'll get back to you soon.";
+        const formData = new FormData(contactForm);
+
+        contactFormMessage.textContent = "Sending your message...";
         contactFormMessage.classList.add("show");
+        contactFormMessage.style.color = "";
 
-        contactForm.reset();
-
-        setTimeout(() => {
-            contactFormMessage.classList.remove("show");
-        }, 5000);
+        fetch(contactForm.action, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+        })
+            .then((response) => {
+                if (response.ok) {
+                    contactFormMessage.textContent =
+                        "Thank you for your message! I'll get back to you soon.";
+                    contactFormMessage.style.color = "#22c55e";
+                    contactForm.reset();
+                } else {
+                    contactFormMessage.textContent =
+                        "Oops! Something went wrong. Please try again.";
+                    contactFormMessage.style.color = "#ef4444";
+                }
+            })
+            .catch(() => {
+                contactFormMessage.textContent =
+                    "Oops! Something went wrong. Please try again.";
+                contactFormMessage.style.color = "#ef4444";
+            })
+            .finally(() => {
+                setTimeout(() => {
+                    contactFormMessage.classList.remove("show");
+                }, 5000);
+            });
     });
 }
 
