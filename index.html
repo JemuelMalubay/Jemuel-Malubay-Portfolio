@@ -677,7 +677,14 @@
             <h2>PROJECTS</h2>
 
             <div class="achievement-grid projects-grid">
-                <article class="info-card project-card">
+                <article class="info-card project-card"
+    data-title="Jemuel Malubay | Portfolio"
+    data-banner-gradient="linear-gradient(135deg, #6b1d3a, #9e2a53)"
+    data-image="images/intro-page-preview.png"
+    data-badge="PERSONAL PROJECT"
+    data-description="A personal portfolio website developed to showcase my educational background, academic achievements, professional experience, certifications, technical skills, and projects. It serves as a digital platform to highlight my qualifications, demonstrate my capabilities, and present my journey as an aspiring IT professional."
+    data-key-features='["Responsive design for all devices", "Light/dark theme toggle", "Smooth scroll navigation", "Contact form with popup notification", "Projects and certifications showcase"]'
+    data-technologies='["HTML5", "CSS3", "JavaScript", "Google Fonts", "LocalStorage"]'>
                     <div class="project-banner">
                         <img src="images/intro-page-preview.png"
                              alt="Intro page of Achievement Hub website"
@@ -697,7 +704,14 @@
                     </div>
                 </article>
 
-                <article class="info-card project-card">
+                <article class="info-card project-card"
+    data-title="Learning with the Resources Available"
+    data-banner-gradient="linear-gradient(135deg, #0f4c81, #1b7a9e)"
+    data-image="images/learning-journey-preview.png"
+    data-badge="PERSONAL PROJECT"
+    data-description="Throughout college, I used laptops borrowed from the school for coursework and returned them after use. This experience taught me to make the most of the resources available while building my knowledge in information technology."
+    data-key-features='["Adapted to limited hardware resources", "Built technical knowledge despite constraints", "Developed resourcefulness in learning IT", "Completed coursework using borrowed equipment"]'
+    data-technologies='["HTML", "CSS", "JavaScript"]'>
                     <div class="project-banner">
                         <img src="images/learning-journey-preview.png"
                              alt="Learning Journey project preview"
@@ -716,6 +730,34 @@
                 </article>
             </div>
         </section>
+
+        <!-- Project Detail Modal -->
+        <div id="projectModal" class="modal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Project Title</h2>
+                    <button id="modalClose" class="modal-close" aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-banner">
+                    <img id="modalImage" src="" alt="Project preview" loading="lazy" decoding="async">
+                </div>
+                <div class="modal-body">
+                    <p class="modal-badge" id="modalBadge">PERSONAL PROJECT</p>
+                    <p id="modalDescription">Project description...</p>
+                    <div class="modal-features">
+                        <h3>Key Features:</h3>
+                        <ul id="modalFeatures"></ul>
+                    </div>
+                    <div class="modal-tech">
+                        <h3>Technologies:</h3>
+                        <div id="modalTechnologies"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
 
 
         

@@ -3519,6 +3519,7 @@ html[data-theme="light"] #experience .experience-badge svg {
                 box-shadow 0.25s ease;
     display: flex;
     flex-direction: column;
+    cursor: pointer;
 }
 
 #projects .project-card:hover {
@@ -4475,4 +4476,288 @@ html[data-theme="light"] #skills .technical-skill:hover,
 html[data-theme="light"] #projects .project-card:hover {
     border-color: #171717 !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* ========================================
+   PROJECT DETAIL MODAL
+   ======================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+}
+
+.modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.modal-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92vw;
+    max-width: 1100px;
+    max-height: 90vh;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.modal-close:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-banner {
+    width: 100%;
+    height: 360px;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.modal-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.modal-body {
+    padding: 28px 36px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffd166;
+    background: rgba(255, 209, 102, 0.15);
+    border: 1px solid rgba(255, 209, 102, 0.3);
+}
+
+html[data-theme="light"] .modal-badge {
+    color: #f0a000;
+    background: rgba(240, 160, 0, 0.15);
+    border: 1px solid rgba(240, 160, 0, 0.3);
+}
+
+.modal-body h3 {
+    font-size: 1.1rem;
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+    font-weight: 600;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.modal-body h3:first-child {
+    margin-top: 0;
+}
+
+.modal-body p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0 0 12px;
+}
+
+.modal-body ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 16px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.modal-body ul li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.modal-body ul li::marker {
+    color: #f59e0b;
+}
+
+.modal-body ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    background: #f59e0b;
+    border-radius: 50%;
+}
+
+.modal-tech h3 {
+    font-size: 1.1rem;
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+    font-weight: 600;
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    margin-top: 0;
+}
+
+.modal-tech {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+    gap: 14px;
+    row-gap: 12px;
+    column-gap: 14px;
+}
+
+.modal-tech span {
+    padding: 6px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background-color: #f8fafc;
+    color: var(--text);
+    margin-right: 10px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+html[data-theme="light"] .modal-tech span {
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+    color: #171717;
+}
+
+html:not([data-theme="light"]) .modal-tech span {
+    background-color: rgba(248, 250, 252, 0.1);
+    border-color: rgba(226, 232, 240, 0.2);
+    color: var(--text);
+}
+
+/* Light theme adjustments for modal */
+html[data-theme="light"] .modal-container {
+    background: #ffffff;
+    border-color: #e5e5e5;
+}
+
+html[data-theme="light"] .modal-close:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Mobile responsiveness for modal */
+@media (max-width: 768px) {
+    .modal-container {
+        width: 90vw;
+        max-width: 90vw;
+        max-height: 92vh;
+        border-radius: 12px;
+    }
+
+    .modal-header {
+        padding: 16px 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .modal-banner {
+        height: 240px;
+        padding: 16px;
+    }
+
+    .modal-body {
+        padding: 20px 24px;
+    }
+
+    .modal-badge {
+        font-size: 0.7rem;
+        padding: 3px 10px;
+    }
+
+    .modal-body h3 {
+        font-size: 1rem;
+        margin-top: 16px;
+        margin-bottom: 8px;
+    }
+
+    .modal-body p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .modal-tech span {
+        font-size: 0.78rem;
+        padding: 6px 14px;
+    }
 }

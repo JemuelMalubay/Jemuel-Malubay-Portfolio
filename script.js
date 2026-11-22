@@ -163,3 +163,70 @@ document.addEventListener("DOMContentLoaded", () => {
     updateHeaderState();
     updateActiveLink();
 });
+
+// Project Detail Modal
+const projectCards = document.querySelectorAll(".project-card");
+const modal = document.getElementById("projectModal");
+const modalBackdrop = document.querySelector(".modal-backdrop");
+const modalClose = document.getElementById("modalClose");
+const modalTitle = document.getElementById("modalTitle");
+const modalImage = document.getElementById("modalImage");
+const modalBadge = document.getElementById("modalBadge");
+const modalDescription = document.getElementById("modalDescription");
+const modalFeatures = document.getElementById("modalFeatures");
+const modalTechnologies = document.getElementById("modalTechnologies");
+
+function openModal(card) {
+    const title = card.dataset.title;
+    const bannerGradient = card.dataset.bannerGradient;
+    const imageSrc = card.dataset.image;
+    const badge = card.dataset.badge;
+    const description = card.dataset.description;
+    const keyFeatures = JSON.parse(card.dataset.keyFeatures || "[]");
+    const technologies = JSON.parse(card.dataset.technologies || "[]");
+
+    modalTitle.textContent = title;
+    modalImage.src = imageSrc;
+    modalImage.alt = title + " preview";
+    modalBadge.textContent = badge;
+    modalDescription.textContent = description;
+
+    const modalBanner = modal.querySelector(".modal-banner");
+    if (bannerGradient) {
+        modalBanner.style.background = bannerGradient;
+    }
+
+    modalFeatures.innerHTML = keyFeatures
+        .map((feature) => `<li>${feature}</li>`)
+        .join("");
+
+    modalTechnologies.innerHTML = technologies
+        .map((tech) => `<span>${tech}</span>`)
+        .join("");
+
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    modal.style.display = "none";
+    document.body.style.overflow = "";
+}
+
+projectCards.forEach((card) => {
+    card.addEventListener("click", () => openModal(card));
+});
+
+modalClose.addEventListener("click", closeModal);
+
+modalBackdrop.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) {
+        closeModal();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.style.display === "flex") {
+        closeModal();
+    }
+});
