@@ -4284,7 +4284,8 @@ html[data-theme="light"] #contact .contact-info-card h3::after {
     color: var(--muted);
 }
 
-#contact .contact-info-item a[href*="linkedin.com"] {
+#contact .contact-info-item a[href*="linkedin.com"],
+#contact .contact-info-item a[href*="github.com"] {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
