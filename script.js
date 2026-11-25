@@ -42,6 +42,17 @@ themeToggle.addEventListener("click", function () {
     localStorage.setItem("achievementHubTheme", newTheme);
 });
 
+// Preloader / Splash Screen fade-out
+window.addEventListener("load", () => {
+    const preloader = document.getElementById("preloader");
+    if (preloader) {
+        preloader.classList.add("fade-out");
+        setTimeout(() => {
+            preloader.style.display = "none";
+        }, 1200);
+    }
+});
+
 // Say Hello button
 if (helloButton && helloMessage) {
     helloButton.addEventListener("click", function () {

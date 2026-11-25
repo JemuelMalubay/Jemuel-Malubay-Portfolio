@@ -4762,3 +4762,66 @@ html[data-theme="light"] .modal-close:hover {
         padding: 6px 14px;
     }
 }
+
+/* ========================================
+   PRELOADER / SPLASH SCREEN
+   ======================================== */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--panel);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.preloader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.preloader-content {
+    text-align: center;
+}
+
+.preloader-emblem {
+    font-family: "Poppins", sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: var(--text);
+    animation: preloaderPulse 2.0s ease-in-out infinite;
+    opacity: 0.9;
+}
+
+html[data-theme="light"] .preloader-emblem {
+    color: var(--text);
+}
+
+@keyframes preloaderPulse {
+    0% {
+        opacity: 0.85;
+        transform: scale(0.92);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+    100% {
+        opacity: 0.85;
+        transform: scale(0.92);
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .preloader-emblem {
+        font-size: 2.2rem;
+    }
+}
