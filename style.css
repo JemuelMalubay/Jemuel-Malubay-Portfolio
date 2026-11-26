@@ -3536,6 +3536,19 @@ html[data-theme="light"] #projects .project-card:hover h3 {
     color: #f0a000;
 }
 
+/* 4th project card (Other Academic Activities & Projects) — wider, centered below top row */
+#projects .project-card:nth-child(3) {
+    max-width: 58%;
+    justify-self: center;
+    width: auto;
+}
+
+@media (max-width: 700px) {
+    #projects .project-card:nth-child(3) {
+        max-width: 100%;
+    }
+}
+
 /* Project preview banner at top */
 #projects .project-banner {
     width: 100%;
