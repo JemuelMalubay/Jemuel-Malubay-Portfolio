@@ -1887,6 +1887,21 @@ html:not([data-theme="light"]) #home h1 span {
                 box-shadow 0.25s ease;
 }
 
+/* Theme-specific card borders — black on light, white on dark */
+html[data-theme="light"] #education .info-card,
+html[data-theme="light"] #skills .info-card,
+html[data-theme="light"] #experience .info-card,
+html[data-theme="light"] #certifications .info-card {
+    border-color: #09090b;
+}
+
+html:not([data-theme="light"]) #education .info-card,
+html:not([data-theme="light"]) #skills .info-card,
+html:not([data-theme="light"]) #experience .info-card,
+html:not([data-theme="light"]) #certifications .info-card {
+    border-color: #ffffff;
+}
+
 #education .info-card:hover,
 #skills .info-card:hover,
 #experience .info-card:hover,
@@ -1980,6 +1995,21 @@ html:not([data-theme="light"]) #home h1 span {
 #skills .technical-skill:hover {
     transform: translateY(-3px);
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Theme-specific card borders — black on light, white on dark */
+html[data-theme="light"] #education .education-card,
+html[data-theme="light"] #experience .experience-card,
+html[data-theme="light"] #skills .technical-skill,
+html[data-theme="light"] #certifications .certification-item {
+    border-color: #09090b;
+}
+
+html:not([data-theme="light"]) #education .education-card,
+html:not([data-theme="light"]) #experience .experience-card,
+html:not([data-theme="light"]) #skills .technical-skill,
+html:not([data-theme="light"]) #certifications .certification-item {
+    border-color: #ffffff;
 }
 
 @media (max-width: 650px) {
