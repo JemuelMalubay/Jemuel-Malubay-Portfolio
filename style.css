@@ -3541,7 +3541,6 @@ html[data-theme="light"] #experience .experience-badge svg {
     min-height: 420px;
     padding: 0;
     overflow: hidden;
-    border: 1px solid var(--border);
     border-radius: 16px;
     background: var(--panel);
     text-align: center;
@@ -3550,6 +3549,15 @@ html[data-theme="light"] #experience .experience-badge svg {
     display: flex;
     flex-direction: column;
     cursor: pointer;
+}
+
+/* Theme-specific project card borders — black on light, white on dark */
+html[data-theme="light"] #projects .project-card {
+    border: 1px solid #09090b;
+}
+
+html:not([data-theme="light"]) #projects .project-card {
+    border: 1px solid #ffffff;
 }
 
 #projects .project-card:hover {
