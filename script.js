@@ -261,7 +261,51 @@ modalBackdrop.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.style.display === "flex") {
-        closeModal();
+    if (e.key === "Escape") {
+        if (modal.style.display === "flex") {
+            closeModal();
+        }
+        if (mobileMenuBtn && mobileMenuBtn.classList.contains("active")) {
+            mobileMenuBtn.classList.remove("active");
+            mainNav.classList.remove("nav-open");
+            body.classList.remove("nav-open");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+        }
     }
 });
+
+// Mobile navigation menu toggle
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mainNav = document.getElementById("mainNav");
+const body = document.body;
+
+if (mobileMenuBtn && mainNav) {
+    mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mobileMenuBtn.classList.contains("active");
+        mobileMenuBtn.classList.toggle("active");
+        mainNav.classList.toggle("nav-open");
+        body.classList.toggle("nav-open");
+        mobileMenuBtn.setAttribute("aria-expanded", !isOpen);
+    });
+
+    // Close menu when clicking a nav link
+    const navLinks = mainNav.querySelectorAll("a");
+    navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            mobileMenuBtn.classList.remove("active");
+            mainNav.classList.remove("nav-open");
+            body.classList.remove("nav-open");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    // Close menu on window resize above mobile breakpoint
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 800) {
+            mobileMenuBtn.classList.remove("active");
+            mainNav.classList.remove("nav-open");
+            body.classList.remove("nav-open");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+}

@@ -368,6 +368,28 @@ footer {
     font-size: 0.85rem;
 }
 
+/* Mobile menu button — hidden on desktop */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 100;
+}
+
+.hamburger-line {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
 /* ANIMATIONS */
 
 @keyframes float {
@@ -447,16 +469,97 @@ footer {
         font-size: 0.8rem;
     }
 
+    /* Mobile hamburger menu */
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    /* Hide nav by default on mobile */
+    #mainNav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(16, 17, 38, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        z-index: 90;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+        padding-top: 80px;
+        box-sizing: border-box;
+    }
+
+    #mainNav.nav-open {
+        transform: translateX(0);
+    }
+
+    #mainNav a {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--text);
+        padding: 12px 24px;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #mainNav a:hover {
+        color: var(--pink);
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Hamburger open state */
+    .mobile-menu-btn.active .hamburger-line:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .mobile-menu-btn.active .hamburger-line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-btn.active .hamburger-line:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    body.nav-open {
+        overflow: hidden;
+    }
+
     .hero {
         min-height: auto;
         grid-template-columns: minmax(0, 1fr);
         padding: 60px 7%;
         gap: 24px;
+        text-align: center;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
     }
 
     h1 {
         font-size: clamp(2.3rem, 8vw, 3.6rem);
         letter-spacing: -1px;
+    }
+
+    .hero-image {
+        display: flex;
+        justify-content: center;
+        order: -1;
+    }
+
+    .hero-image img {
+        max-width: 260px;
+        width: 70%;
+        height: auto;
     }
 
     .visual {
@@ -469,7 +572,7 @@ footer {
     }
 
     .content-section {
-        padding: 65px 7%;
+        padding: 45px 6%;
         scroll-margin-top: 175px;
     }
 
@@ -504,6 +607,11 @@ footer {
         padding: 48px 6%;
     }
 
+    .hero-image img {
+        max-width: 220px;
+        width: 60%;
+    }
+
     .hero-buttons {
         flex-direction: column;
         align-items: stretch;
@@ -526,8 +634,18 @@ footer {
     }
 
     .content-section {
-        padding: 55px 6%;
+        padding: 40px 5%;
         scroll-margin-top: 190px;
+    }
+
+    .content-section h2 {
+        font-size: 1.75rem !important;
+        margin-bottom: 20px;
+    }
+
+    .content-section p {
+        font-size: 0.95rem;
+        line-height: 1.7;
     }
 
     .achievement-grid {
@@ -2015,6 +2133,18 @@ html:not([data-theme="light"]) #certifications .certification-item {
 @media (max-width: 650px) {
     #skills .technical-skills-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    #skills .technical-skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #skills .technical-skill {
+        font-size: 0.85rem;
+        padding: 10px 8px;
+        min-height: 48px;
     }
 }
 
@@ -3582,8 +3712,38 @@ html[data-theme="light"] #projects .project-card:hover h3 {
 }
 
 @media (max-width: 700px) {
+    #projects .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 100%;
+        gap: 16px;
+    }
+
+    #projects .project-card {
+        min-height: auto;
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+
     #projects .project-card:nth-child(3) {
         max-width: 100%;
+    }
+
+    #projects .project-banner {
+        height: 180px;
+    }
+
+    #projects .project-card-body {
+        padding: 18px;
+    }
+
+    #projects .project-category {
+        font-size: 0.68rem;
+        padding: 3px 10px;
+    }
+
+    #projects .project-tags span {
+        font-size: 0.8rem;
+        padding: 4px 10px;
     }
 }
 
@@ -4041,13 +4201,35 @@ html[data-theme="light"] footer.site-footer {
 
 @media (max-width: 480px) {
     footer.site-footer {
-        min-height: 220px;
+        min-height: auto;
         gap: 18px;
-        padding: 38px 16px;
+        padding: 32px 16px;
+        text-align: center;
     }
 
     .site-footer .footer-credit {
         font-size: 0.8rem;
+        margin-bottom: 16px;
+    }
+
+    .site-footer .footer-socials {
+        gap: 16px;
+        justify-content: center;
+    }
+
+    .site-footer .footer-socials a {
+        width: 40px;
+        height: 40px;
+    }
+
+    .site-footer .footer-socials svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .site-footer .footer-copyright {
+        font-size: 0.8rem;
+        margin-top: 16px;
     }
 }
 
@@ -4389,6 +4571,11 @@ html[data-theme="light"] #contact .contact-info-card h3::after {
     #contact .contact-form-card {
         padding: 26px;
     }
+
+    #contact .contact-name-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -4398,6 +4585,32 @@ html[data-theme="light"] #contact .contact-info-card h3::after {
 
     #contact .contact-form-card {
         padding: 20px;
+    }
+
+    #contact .contact-name-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    #contact .contact-field input,
+    #contact .contact-field textarea {
+        font-size: 1rem;
+        padding: 12px 14px;
+    }
+
+    #contact .contact-info-item {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    #contact .contact-info-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    #contact .contact-info-icon svg {
+        width: 18px;
+        height: 18px;
     }
 }
 
