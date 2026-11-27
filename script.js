@@ -183,6 +183,28 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // JLM logo — scroll to top/home section
+    const logoLink = document.querySelector(".navbar .logo");
+    if (logoLink) {
+        logoLink.addEventListener("click", (event) => {
+            event.preventDefault();
+            const target = document.getElementById("home");
+            if (!target) return;
+
+            setActiveLink("home");
+            window.history.pushState(null, "", "#home");
+
+            const top = Math.max(
+                0,
+                target.getBoundingClientRect().top +
+                    window.scrollY -
+                    navbar.getBoundingClientRect().height
+            );
+
+            window.scrollTo({ top, behavior: "smooth" });
+        });
+    }
+
     // Hero "Get in Touch" button — scroll to Contact section same as nav link
     const heroContactBtn = document.querySelector(".hero-button[href='#contact']");
     if (heroContactBtn) {
