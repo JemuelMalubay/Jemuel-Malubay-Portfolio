@@ -3705,10 +3705,12 @@ html[data-theme="light"] #projects .project-card:hover h3 {
 }
 
 /* 4th project card (Other Academic Activities & Projects) — wider, centered below top row */
-#projects .project-card:nth-child(3) {
+#projects .project-card:nth-child(4) {
     max-width: 58%;
     justify-self: center;
     width: auto;
+    grid-column: 1 / span 3;
+    grid-row: 2;
 }
 
 @media (max-width: 700px) {
@@ -3724,7 +3726,7 @@ html[data-theme="light"] #projects .project-card:hover h3 {
         grid-row: auto !important;
     }
 
-    #projects .project-card:nth-child(3) {
+    #projects .project-card:nth-child(4) {
         max-width: 100%;
     }
 
