@@ -3749,6 +3749,11 @@ html[data-theme="light"] #projects .project-card:hover h3 {
     #projects .project-tags span {
         font-size: 0.8rem;
         padding: 4px 10px;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        white-space: normal !important;
+        display: inline-block !important;
+        max-width: 100% !important;
     }
 }
 
@@ -5138,6 +5143,7 @@ html[data-theme="light"] .preloader-emblem {
         left: 0 !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
     }
 
     html[data-theme="light"] #mainNav {
