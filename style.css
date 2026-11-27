@@ -5110,7 +5110,7 @@ html[data-theme="light"] .preloader-emblem {
         padding: 12px 5% !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
-        justify-content: space-between !important;
+        justify-content: center !important;
         align-items: center !important;
         gap: 10px !important;
         position: sticky !important;
@@ -5120,6 +5120,12 @@ html[data-theme="light"] .preloader-emblem {
 
     .logo {
         font-size: 1.3rem !important;
+        z-index: 101 !important;
+        margin-right: auto !important;
+    }
+
+    #themeToggle {
+        margin-left: auto !important;
         z-index: 101 !important;
     }
 
