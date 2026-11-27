@@ -3739,6 +3739,9 @@ html[data-theme="light"] #projects .project-card:hover h3 {
     #projects .project-category {
         font-size: 0.68rem;
         padding: 3px 10px;
+        text-align: center !important;
+        display: block !important;
+        width: 100% !important;
     }
 
     #projects .project-tags span {
@@ -5132,6 +5135,10 @@ html[data-theme="light"] .preloader-emblem {
         left: 0 !important;
     }
 
+    html[data-theme="light"] #mainNav {
+        background: rgba(246, 247, 255, 0.98) !important;
+    }
+
     #mainNav.nav-open {
         transform: translateX(0) !important;
     }
@@ -5147,9 +5154,18 @@ html[data-theme="light"] .preloader-emblem {
         display: block !important;
     }
 
+    html[data-theme="light"] #mainNav a {
+        border-bottom: 1px solid rgba(36, 33, 58, 0.08) !important;
+    }
+
     #mainNav a:hover {
         color: var(--pink) !important;
         background: rgba(255, 255, 255, 0.05) !important;
+    }
+
+    html[data-theme="light"] #mainNav a:hover {
+        color: var(--pink) !important;
+        background: rgba(36, 33, 58, 0.05) !important;
     }
 
     .mobile-menu-btn {
@@ -5286,9 +5302,19 @@ html[data-theme="light"] .preloader-emblem {
         padding: 20px !important;
     }
 
-    /* Education cards */
+    /* Education cards — center text on mobile */
     #education .education-card {
         padding: 26px 20px !important;
+        text-align: center !important;
+    }
+
+    #education .education-card h3,
+    #education .education-school,
+    #education .education-years,
+    #education .education-logo {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 
     #education .education-logo {
@@ -5296,9 +5322,20 @@ html[data-theme="light"] .preloader-emblem {
         height: 90px !important;
     }
 
-    /* Experience card */
+    /* Experience card — center text on mobile */
     #experience .experience-card {
         padding: 26px 20px !important;
+        text-align: center !important;
+    }
+
+    #experience .experience-card h3,
+    #experience .experience-company,
+    #experience .experience-date,
+    #experience .experience-location,
+    #experience .experience-logo {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 
     /* Certifications — stack preview above body */
