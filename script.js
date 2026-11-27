@@ -183,6 +183,28 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // Hero "Get in Touch" button — scroll to Contact section same as nav link
+    const heroContactBtn = document.querySelector(".hero-button[href='#contact']");
+    if (heroContactBtn) {
+        heroContactBtn.addEventListener("click", (event) => {
+            const target = document.getElementById("contact");
+            if (!target) return;
+
+            event.preventDefault();
+            setActiveLink("contact");
+            window.history.pushState(null, "", "#contact");
+
+            const top = Math.max(
+                0,
+                target.getBoundingClientRect().top +
+                    window.scrollY -
+                    navbar.getBoundingClientRect().height
+            );
+
+            window.scrollTo({ top, behavior: "smooth" });
+        });
+    }
+
     // I-update rin ang highlight kapag mano-manong nag-scroll.
     window.addEventListener("scroll", () => {
         updateHeaderState();
