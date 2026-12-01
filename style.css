@@ -4291,7 +4291,7 @@ html[data-theme="light"] .navbar:not(.is-scrolled) {
 }
 
 .navbar.is-scrolled > * {
-    translate: 0 0;
+    translate: 0 6px;
 }
 
 .navbar.is-scrolled {
@@ -5487,7 +5487,11 @@ html[data-theme="light"] .preloader-emblem {
 
 /* Desktop — lower navbar buttons slightly */
 @media (min-width: 801px) {
-    .navbar {
+    .navbar:not(.is-scrolled) {
         padding: 20px calc(55px + clamp(18px, 3vw, 36px)) !important;
+    }
+
+    .navbar.is-scrolled {
+        padding: 14px clamp(18px, 3vw, 36px) !important;
     }
 }
