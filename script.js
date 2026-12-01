@@ -8,9 +8,8 @@ const root = document.documentElement;
 // Automatic copyright year
 yearElement.textContent = new Date().getFullYear();
 
-// Load saved theme, or use dark mode by default
-const savedTheme = localStorage.getItem("achievementHubTheme");
-const initialTheme = savedTheme || "dark";
+// Start each visit in light mode
+const initialTheme = "light";
 
 function applyTheme(theme) {
     root.dataset.theme = theme;
@@ -39,7 +38,6 @@ themeToggle.addEventListener("click", function () {
     const newTheme = currentTheme === "dark" ? "light" : "dark";
 
     applyTheme(newTheme);
-    localStorage.setItem("achievementHubTheme", newTheme);
 });
 
 // Preloader / Splash Screen fade-out
