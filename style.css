@@ -4886,6 +4886,10 @@ html[data-theme="light"] .modal-badge {
     border: 1px solid rgba(240, 160, 0, 0.3);
 }
 
+html:not([data-theme="light"]) .modal-body .modal-badge {
+    color: #ffd166;
+}
+
 .modal-body h3 {
     font-size: 1.1rem;
     font-family: "Poppins", sans-serif;
