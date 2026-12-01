@@ -5505,6 +5505,18 @@ html[data-theme="light"] .preloader-emblem {
         overflow-x: clip;
     }
 
+    .mobile-menu-btn {
+        color: var(--text) !important;
+    }
+
+    html:not([data-theme="light"]) .navbar.is-scrolled .mobile-menu-btn {
+        color: #171717 !important;
+    }
+
+    html[data-theme="light"] .navbar.is-scrolled .mobile-menu-btn {
+        color: #ffffff !important;
+    }
+
     .navbar.is-scrolled {
         top: 8px !important;
         padding: 12px calc(5% - 10px) !important;
