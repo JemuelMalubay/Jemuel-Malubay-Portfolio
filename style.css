@@ -4291,7 +4291,7 @@ html[data-theme="light"] .navbar:not(.is-scrolled) {
 }
 
 .navbar.is-scrolled > * {
-    translate: 0 6px;
+    translate: 0 2px;
 }
 
 .navbar.is-scrolled {
