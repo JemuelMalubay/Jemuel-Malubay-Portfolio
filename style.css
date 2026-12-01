@@ -5495,3 +5495,40 @@ html[data-theme="light"] .preloader-emblem {
         padding: 14px clamp(18px, 3vw, 36px) !important;
     }
 }
+
+@media (max-width: 800px) {
+    html {
+        overflow-x: clip;
+    }
+
+    body {
+        overflow-x: clip;
+    }
+
+    .navbar.is-scrolled {
+        top: 8px !important;
+        padding: 12px calc(5% - 10px) !important;
+    }
+
+    .navbar.is-scrolled > * {
+        translate: 0 0;
+    }
+
+    #mainNav {
+        height: 100vh !important;
+        height: 100dvh !important;
+    }
+
+    .hero {
+        gap: 22px !important;
+        padding: 40px 6% 36px !important;
+    }
+
+    .hero-content {
+        order: -1 !important;
+    }
+
+    .hero-image {
+        order: 0 !important;
+    }
+}
